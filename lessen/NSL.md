@@ -57,15 +57,15 @@ dus 32 - 24 = 8 bits
 
 #### OSI model
 
-| OSI Model          | Omschrijving | TCP/IP Model        | Omschrijving | TCP/IP Protocol Suite                   |
-| ------------------ | ------------ | ------------------- | ------------ | --------------------------------------- |
-| Application Layer  |              | Application Layer   |              | HTTP, SMTP, telnet, FTP, DNS, RIP, SNMP |
-| Presentation Layer |              |                     |              |                                         |
-| Session Layer      |              |                     |              |                                         |
-| Transport Layer    |              | Transport Layer     |              | TCP, UDP                                |
-| Network Layer      |              | Internet Layer      |              | ARP, IP, IGMP, ICMP                     |
-| Data Link Layer    |              | Network Acces Layer |              | Ethernet, Token Ring, ATM, Frame Relay  |
-| Physical Layer     |              |                     |              |                                         |
+| OSI Model          | Omschrijving                                                                            | TCP/IP Model        | Omschrijving | TCP/IP Protocol Suite                   |
+| ------------------ | --------------------------------------------------------------------------------------- | ------------------- | ------------ | --------------------------------------- |
+| Application Layer  | De interface naar gebruiker of software.<br />Protocollen zoals: HTTP, SMP etc.         | Application Layer   |              | HTTP, SMTP, telnet, FTP, DNS, RIP, SNMP |
+| Presentation Layer | Zet data om in een bruikbaar formaat.<br />Vertalen, codernig, compressie en encryptie. |                     |              |                                         |
+| Session Layer      | Start, beheert en beeindigt sessies/ verbindingen tussen applicaties.                   |                     |              |                                         |
+| Transport Layer    | Zorgt voor end to end communicatie.                                                     | Transport Layer     |              | TCP, UDP                                |
+| Network Layer      | Verzorgt adressering en routering.                                                      | Internet Layer      |              | ARP, IP, IGMP, ICMP                     |
+| Data Link Layer    | Regelt communicatie tussen andere aparaten op het zelfde netwerk.                       | Network Acces Layer |              | Ethernet, Token Ring, ATM, Frame Relay  |
+| Physical Layer     | De daadwerkelijke hardware waar je mee werkt en interact.                               |                     |              |                                         |
 
 #### Terminologie:
 
