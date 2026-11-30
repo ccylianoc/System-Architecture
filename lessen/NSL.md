@@ -164,6 +164,15 @@ SQL injectie is zonder de behulpzame foutmeldingen, dus veel trial en error.
 
 ## NSL les 2:
 
+### VLAN & Subnets
+- VLAN is binnen in een Local Area Network dus op basis van MAC-address
+- Subnets en subnetten is voor Wide Area Network dus op basis van ip-address (Notatie /24 bv). Een subnet kan ook lokaal werken, maar het kan dus meer.
+
+- Vlan werkt met tags en daar staat een VLAN-ID op. Hiermee kan je dus kenmerken wie wie is op een netwerk en hiermee kan je dus data naar de juiste plek sturen.
+
+Als je maar 1 VLAN hebt dan krijg je een untagged VLAN want er is maar een enkele VLAN binnen je netwerk. Maar hoe weet je dan toch dat het VLAN verkeer is? Dat weten de fysieke porten van de switch. Je configureerd dus in de switch welke porten naar welke andere porten gaan.
+
+
 ## Changelog
 
 | Versie | Datum    | Change                           |
