@@ -280,11 +280,136 @@ std::out << persoon.huisNo;
 
 De blok diagram van de les is irrelevant voor de notes, kijk naar de opdracht [ArduinOS](https://github.com/ccylianoc/System-Architecture/tree/main/Opdrachten/Opdrachten/ArduinOS) in de readme is dit blokdiagram uitgewerkt.
 
-## **Besturingssystemen les 2:**
+## **Besturingssystemen les 2: Input / output**
+
+### BIOS
+
+**B**asic **I**nput / **O**utput **S**ystem, de bios is firmware opgeslagen in de EEPROM. Het regelt alleen low level I/O: toetsenbord, videokaart, hard disks, interrupt controller.
+
+BIOS en OS regelt communicatie met I/O apparaten, dit doet het via een interne bus.
+
+### Bussen
+
+Er zijn meerdere soorten bussen:
+
+- Memory bus
+- SCSI bus
+- PCI bus
+- USB bus
+
+Soorten I/O devices:
+
+- **Block device,** van vaste grootte bijv. hdd
+- **Character / stream device** byte-stroom bijv. keyboard
+
+### Hardware Abstraction Layer (HAL)
+
+De HAL is de laag tussen de kernel en hardware.
+
+![1796199282634](image/BES/1796199282634.png)
+
+Het zorgt alle I/O abstract is, dit is zodat je kernel niet hoeft te weten hoe hij met elk aparaat precies moet praten. Dit wordt afgehandeld door device drivers.
+
+**Device driver:** een stukje software dat een uniforme interface biedt voor een specifiek stuk hardware.
+
+### Soorten I/O
+
+| Soort                     | Werking                                                                                                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Met polling               | - Wordt afgehandeld wanner deze gepolld wordt door het OS<br />- Gebruikt in real-time OS'en, bijv. industriele stuursystemen (PLC's)                                                                                     |
+| Interrupt-driven I/O      | - Wordt afgehandeld als er een interrupt gegenereerd wordt, bijv. als er data binnenkomt, bijv. van netwerkkaart of toetsenbord.<br />- Voordeel: zolang er geen data binnenkomt, is het systeem vrij voor andere dingen. |
+| Direct Memory Acces (DMA) | - De data wordt direct (zonder tussenkomst van de processor) van of naar geheugen gelezen of geschreven.<br />- Voordeel: kan heel snel, geen processor-capaciteit nodig.                                                 |
+| Full-duplex               | - Tegelijkertijd luisteren en praten<br />- Aparte kanalen voor zenden (TX) en ontvangen (RX)<br />- bijv. Ethernet, UART, SPI                                                                                            |
+| Half-duplex               | - Maar 1 kant kan tegelijk praten<br />- Schakelen tussen zenden (TX) en ontvangen (RX).<br />- bijv. I²C.                                                                                                               |
+| Asynchroon I/O            | - Zonder kloksignaal, met vooraf afgesproken data rate<br />- Bijv. USB, RS-232, CAN-bus                                                                                                                                  |
+| Synschroon I/O            | - Data rate wordt bepaald door kloksignaal<br />- Bijv. I²C, SPI                                                                                                                                                         |
+| Blocking I/O              | - Het systeem blokkeert totdat de I/O afgerond is                                                                                                                                                                         |
+| Non-Blocking I/O          | - Het systeem loopt door terwijl de I/O afgehandeld wordt.                                                                                                                                                                |
+
+### Command Line Interface (CLI)
+
+**Hoe werkt het? REPL ==>> Read-Evaluate-Print-Loop**
+
+Als gebruiker geef je een command en je computer antwoord hier op.
+
+In Linux gebruik je de *shell* om dit te doen, de schell is de schil tussen OS en user.
+
+Tuurlijk is er niet een variant maar meerdere: sh, csh, bash... etc.
+
+**Hoe gebruik je je *shell* ?**
+
+- Start een programma door de bestandsnaam te typen en < Enter >
+- Gebruik < Tab > om een bestandsnaam af te maken.
+
+Er zijn natuurlijk veel meer ingebouwde commando's om met bestanden en processen te werken. Deze commando's zorgen er voor dat *scripting* mogelijk is.
+
+! Je kunt meerdere shells tegelijk draaien !
+
+### Secure Shell (ssh)
+
+SSH is bedoelt voor bediening op afstand (via internet), denk aan het verbinden met een server wat we vorig jaar moesten doen.
+
+Om te verbinden heb je een veilige verbinding nodig.
+
+De connectie tussen jou en het andere apparaat waar je mee verbind zorgt voor volledige encryptie van uitgewisselde data.
+
+Om te verbinden met ssh heb je public en private keys om te verbinden. Je hebt een **username@host.domain** nodig en meestal ook een wachtwoord.
+
+```Shell
+ssh username@host.domain
+```
+
+Er is ook een variant voor bestandsoverdracht: scp (secure copy)
+
+```Shell
+scp username@myhost.hr.nl:document.tx
+```
+
+### Commando's
+
+Net als eerder genoemd heb je veel ingebouwde commando's, bijv. ls of mv. Maar wat is belangrijk aan deze commando's?
+
+- Als je niet in de juist PATH bent om een programma uit te voeren ==>> voer hele bestand path in.
+- Commando's hebben vaak opties en argumenten
+  opbouw:
+  commando *optie* ***argument_van**_optie* **argument_van_commando
+
+  ```Shell
+  gcc -o myprog myprog.c
+  ```
+- Gebruik *man* voor een handleiding, *apropos* om te zoeken.
+
+### Werken met textfiles
+
+- **Concatenatie:** aan elkaar plakken
+
+  ```Shell
+  cat file1.txt file2.txt
+  ```
+- Output **redirecten**:
+
+  ```Shell
+  command > output.txt
+  ```
+- **Input uit bestand:**
+
+  ```Shell
+  command < input.txt
+  ```
+- **Pipes:**
+
+  ```**
+  command1 | command2 | command3
+  ```
+- **Gebruik de output van een programma in een commando:**
+
+  ```Shell
+  echo "Hallo wereld" > "$(whoami).txt"
+  ```
 
 ## Changelog
 
 | Versie | Datum    | Change                                      |
 | ------ | -------- | ------------------------------------------- |
 | 1.0    | 25/11/26 | + BES.md aangemaakt<br />+ Les 1 toegevoegd |
-|        |          |                                             |
+|        | 02/12/26 | + les 2                                     |
