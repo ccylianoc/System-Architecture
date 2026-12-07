@@ -1,6 +1,5 @@
 #pragma once
 
-#include <Arduino.h>
 // declare command class
 class Command {
     public:

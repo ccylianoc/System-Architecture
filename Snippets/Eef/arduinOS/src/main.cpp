@@ -13,7 +13,7 @@ int argCount = 0;
 // startup KhronOS
 void setup() {
 	Serial.begin(9600);
-	Serial.println("Welcome to KhronOS");
+	Serial.println(F("Welcome to KhronOS"));
 }
 
 // run command
@@ -35,7 +35,8 @@ void executeCommand() {
 		commands[i]->failsave(1);
 	}
 	else {
-		Serial.println("Command not found: " + command);
+		Serial.print(F("Command not found: "));
+		Serial.println(command);
 	}
 
 	// clear buffers
