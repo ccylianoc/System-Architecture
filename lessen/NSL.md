@@ -165,13 +165,105 @@ SQL injectie is zonder de behulpzame foutmeldingen, dus veel trial en error.
 ## NSL les 2:
 
 ### VLAN & Subnets
+
 - VLAN is binnen in een Local Area Network dus op basis van MAC-address
 - Subnets en subnetten is voor Wide Area Network dus op basis van ip-address (Notatie /24 bv). Een subnet kan ook lokaal werken, maar het kan dus meer.
-
 - Vlan werkt met tags en daar staat een VLAN-ID op. Hiermee kan je dus kenmerken wie wie is op een netwerk en hiermee kan je dus data naar de juiste plek sturen.
 
 Als je maar 1 VLAN hebt dan krijg je een untagged VLAN want er is maar een enkele VLAN binnen je netwerk. Maar hoe weet je dan toch dat het VLAN verkeer is? Dat weten de fysieke porten van de switch. Je configureerd dus in de switch welke porten naar welke andere porten gaan.
 
+## NSL les 3: Cloud computing
+
+### Wat houd cloud computing in?
+
+- Virtualisatie
+- Soorten cloud computing
+- it is ~~not~~ someone elses computer
+
+Cloud computing is *on-demand* availability of computer systems resources, especially *data storage* and *computing power*, without direct avtive management.
+
+- Schaalbaarheid
+- Cost-efficiency
+
+N.B : AI valt ook onder could computing
+
+### Waarom is cloud computing meer dan iemand anders zijn computer?
+
+Het maken, onderhouden en betalen van een cloud platform (of  platform in een datacenter) kost $$. Investeringen (CAPEX) en operationele kosten (OPEX) zijn simpelweg van belang.
+
+Schaalbaarheid en cost-efficiency zijn key.
+
+### Kenmerken cloudcomputing
+
+#### Virtualisatie
+
+Wat ji afneemt is weliswaar virtueel en schaalbaar, maar het draait ergens op een echte server.
+
+Wat bedoel je eigenlijk met schaalbaar?
+
+- Schaalbaar in opslag (meer data)
+- Schaalbaar in CPU, Software, snelheid, etc.
+
+Ur wish is my command, zolang er betaald wordt.
+
+### Soorten cloud computing
+
+Private (Hosted) Cloud:
+
+- Je eigen data center die je aanbied on demand.
+- Of je eigen data center door een ander data center.
+
+Public Cloud:
+
+- Je neemt diensten af van derden, om daarmee je services te exploiteren.
+
+Hybrid Cloud:
+
+- Je neemt diensten af van derden en sources die afhankelijk van je wensen lokaal in je eigen datacenter *of*  in het datacenter van derden.
+
+### Private Cloud
+
+| Voordelen                                   | Nadelen                             |
+| ------------------------------------------- | ----------------------------------- |
+| Je weet waar de processen zich bevinden     | Je hebt nog steeds een investering. |
+| Juridische problemen kunnen afgedekt worden | Schaalbaarheid is beperkt           |
+| Security op een hoger niveau                |                                     |
+
+### Public Cloud
+
+| Voordelen                                        | Nadelen                                                     |
+| ------------------------------------------------ | ----------------------------------------------------------- |
+| Geen investering qua hardware                    | Je weet minder goed waar de data en processen zich bevinden |
+| Sneller mee kunnen gaan met ontwikkelen          | Mogelijk juridische proplemen: SLA, data                    |
+| Sneller uit kunnen rollen vanwege schaalbaarheid |                                                             |
+
+### Infrastructure/Program/Software as a Service
+
+IaaS: levert de infrastructuur zodat je kan programmeren:
+
+- VM's & Netwerken
+
+Paas: levert functies/programma's waar je tegen aan kan programmeren:
+
+- WebApps, MQTT, Face Rec. , S3
+
+SaaS: levert een website (Software) waar ik gebruik van kan maken
+
+- Google Classroom, Dropbox
+
+### Pizza as a service
+
+[Zet Hier IMG van Slide]
+
+### Overwegingen bij keuze platform
+
+- Snelheid (netwerk/ schijven)
+- Keuzevrijheid OS/ Software en de Versies ervan
+- Opslagruimte
+- Waar staat de fysieke machine?
+  - Avg
+  - tijdsverschil bij down / SLA problemen (helpdesk)
+  - Taal
 
 ## Changelog
 
@@ -179,3 +271,5 @@ Als je maar 1 VLAN hebt dan krijg je een untagged VLAN want er is maar een enkel
 | ------ | -------- | -------------------------------- |
 | 1.0    | 23/11/26 | + NSL.md aangemaakt<br />+ Les 1 |
 | 1.1    | 25/11/26 | changelog aangemaakt             |
+| 1.2    | 30/11/26 | + Les 2                          |
+| 1.3    | 7/11/26  | + Les 3                          |
