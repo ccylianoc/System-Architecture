@@ -191,6 +191,9 @@ N.B : AI valt ook onder could computing
 
 Het maken, onderhouden en betalen van een cloud platform (of  platform in een datacenter) kost $$. Investeringen (CAPEX) en operationele kosten (OPEX) zijn simpelweg van belang.
 
+CAPEX: capital expense, kosten om dingen te krijgen  
+ODEX: operational expense, kosten om dingen te draaien
+
 Schaalbaarheid en cost-efficiency zijn key.
 
 ### Kenmerken cloudcomputing
@@ -243,17 +246,31 @@ IaaS: levert de infrastructuur zodat je kan programmeren:
 
 - VM's & Netwerken
 
-Paas: levert functies/programma's waar je tegen aan kan programmeren:
+PaaS: levert programma's waar je tegen aan kan programmeren:
 
 - WebApps, MQTT, Face Rec. , S3
+
+FaaS*: levert functies waar je tegen aan kan programmeren:
+
+- kon geen goed voorbeeld vinden
 
 SaaS: levert een website (Software) waar ik gebruik van kan maken
 
 - Google Classroom, Dropbox
 
+\*stond niet op de slide maar wel in de pizza as a service slide dus apart opgezocht
+
+## car analogy
+
+IaaS: owning a car, but not building it or the roads
+PaaS: leasing a car, you can use it but someone else manages it
+FaaS: taking an uber, the car is not yours but it can bring you somewhere
+SaaS: taking a bus, standard schedule get on or off when you need
+
 ### Pizza as a service
 
-[Zet Hier IMG van Slide]
+left to right ease of use
+![pizza_as_a_service](image/NSL/pizza_as_a_service.png)
 
 ### Overwegingen bij keuze platform
 
